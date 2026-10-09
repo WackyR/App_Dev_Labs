@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">KotlinInteropLab</string>
+    <string name="analyze_devices">Analyze Devices</string>
+    <string name="report_not_generated">Run the analysis to view the report.</string>
 </resources>
