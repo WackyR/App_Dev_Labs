@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">StudentAttendance&amp;ClassSummary</string>
+    <string name="attendance_summary_app">Attendance Summary App</string>
+    <string name="add_record">Add Record</string>
+    <string name="show_summary">Show Summary</string>
+    <string name="present">Present</string>
+    <string name="enter_student_name">Enter Student Name</string>
+    <string name="records_and_summary_will_appear_here">Records and summary will appear here.</string>
+</resources>
