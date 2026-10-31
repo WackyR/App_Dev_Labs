@@ -8,10 +8,20 @@
     <string name="unknown_device">Device not found</string>
     <string name="battery_value">Battery: %1$d percent</string>
     <string name="note_label">Review note</string>
+    <string name="service_note_label">Service note (multiline)</string>
+    <string name="battery_category">Battery category: %1$s</string>
+    <string name="validation_error_message">Please ensure the device is reviewed and the service note contains at least 5 characters.</string>
     <string name="reviewed_label">Reviewed</string>
     <string name="open_summary">Open summary</string>
     <string name="back_label">Back</string>
     <string name="done_label">Done</string>
     <string name="review_yes">Review marked complete</string>
     <string name="review_no">Review not marked complete</string>
+    <string name="edit_title">Edit device</string>
+    <string name="name_label">Device name</string>
+    <string name="battery_input_label">Battery level (0-100)</string>
+    <string name="save_label">Save</string>
+    <string name="edit_button">Edit device</string>
+    <string name="error_blank_name">Name cannot be blank</string>
+    <string name="error_invalid_battery">Battery must be an integer between 0 and 100</string>
 </resources>

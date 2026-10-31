@@ -43,6 +43,11 @@ fun DeviceExplorerApp() {
                     nav.navigate("summary/$deviceId?reviewed=$reviewed") {
                         launchSingleTop = true
                     }
+                },
+                onEdit = {
+                    if (id != null) {
+                        nav.navigate("edit/$id") { launchSingleTop = true }
+                    }
                 }
             )
         }
@@ -62,6 +67,23 @@ fun DeviceExplorerApp() {
                 reviewed = entry.arguments?.getBoolean("reviewed") ?: false,
                 onBack = { nav.popBackStack() },
                 onDone = { nav.popBackStack(HOME, inclusive = false) }
+            )
+        }
+        composable(
+            route = EDIT,
+            arguments = listOf(navArgument("deviceId") { type = NavType.StringType })
+        ) { entry ->
+            ObserveDestination(entry)
+            val id = entry.arguments?.getString("deviceId")
+            EditScreen(
+                device = findDevice(id),
+                onBack = { nav.popBackStack() },
+                onSave = { newName, newBattery ->
+                    if (id != null) {
+                        updateDevice(id, newName, newBattery)
+                    }
+                    nav.popBackStack()
+                }
             )
         }
     }
@@ -106,7 +128,8 @@ fun HomeScreen(onOpen: (String) -> Unit) {
 @Composable
 fun DetailsScreen(
     device: Device?, onBack: () -> Unit,
-    onSummary: (String, Boolean) -> Unit
+    onSummary: (String, Boolean) -> Unit,
+    onEdit: () -> Unit
 ) {
     if (device == null) {
         LabScreen(stringResource(R.string.details_title)) {
@@ -119,25 +142,60 @@ fun DetailsScreen(
     }
     var note by rememberSaveable(device.id) { mutableStateOf("") }
     var reviewed by rememberSaveable(device.id) { mutableStateOf(false) }
+    var validationError by rememberSaveable(device.id) { mutableStateOf<String?>(null) }
+
+    val category = BatteryRules.category(device.battery)
+    val errorMessage = stringResource(R.string.validation_error_message)
+
     LabScreen(stringResource(R.string.details_title)) {
         Text(device.name)
         Text(stringResource(R.string.battery_value, device.battery))
+        Text(stringResource(R.string.battery_category, category))
         OutlinedTextField(
-            value = note, onValueChange = { note = it.take(200) },
-            label = { Text(stringResource(R.string.note_label)) },
-            modifier = Modifier.fillMaxWidth().testTag("note")
+            value = note,
+            onValueChange = {
+                note = it.take(200)
+                validationError = null
+            },
+            label = { Text(stringResource(R.string.service_note_label)) },
+            modifier = Modifier.fillMaxWidth().testTag("note"),
+            minLines = 3,
+            maxLines = 5
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(
-                checked = reviewed, onCheckedChange = { reviewed = it },
+                checked = reviewed,
+                onCheckedChange = {
+                    reviewed = it
+                    validationError = null
+                },
                 modifier = Modifier.testTag("reviewed")
             )
             Text(stringResource(R.string.reviewed_label))
         }
+        if (validationError != null) {
+            Text(
+                text = validationError!!,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
         Button(
-            onClick = { onSummary(device.id, reviewed) },
+            onClick = {
+                val trimmed = note.trim()
+                if (!reviewed || trimmed.length < 5) {
+                    validationError = errorMessage
+                } else {
+                    validationError = null
+                    onSummary(device.id, reviewed)
+                }
+            },
             modifier = Modifier.testTag("summary")
         ) { Text(stringResource(R.string.open_summary)) }
+        Button(
+            onClick = onEdit,
+            modifier = Modifier.testTag("edit_button")
+        ) { Text(stringResource(R.string.edit_button)) }
         OutlinedButton(onClick = onBack) {
             Text(stringResource(R.string.back_label))
         }
@@ -148,12 +206,14 @@ fun SummaryScreen(
     device: Device?, reviewed: Boolean,
     onBack: () -> Unit, onDone: () -> Unit
 ) {
+    val category = if (device != null) BatteryRules.category(device.battery) else ""
     LabScreen(stringResource(R.string.summary_title)) {
         if (device == null) {
             Text(stringResource(R.string.unknown_device))
         } else {
             Text(device.name)
             Text(stringResource(R.string.battery_value, device.battery))
+            Text(stringResource(R.string.battery_category, category))
             Text(stringResource(
                 if (reviewed) R.string.review_yes else R.string.review_no
             ))
@@ -163,6 +223,99 @@ fun SummaryScreen(
         }
         Button(onClick = onDone, modifier = Modifier.testTag("done")) {
             Text(stringResource(R.string.done_label))
+        }
+    }
+}
+@Composable
+fun EditScreen(
+    device: Device?,
+    onBack: () -> Unit,
+    onSave: (String, Int) -> Unit
+) {
+    if (device == null) {
+        LabScreen(stringResource(R.string.edit_title)) {
+            Text(stringResource(R.string.unknown_device))
+            Button(onClick = onBack) {
+                Text(stringResource(R.string.back_label))
+            }
+        }
+        return
+    }
+
+    var name by rememberSaveable(device.id) { mutableStateOf(device.name) }
+    var battery by rememberSaveable(device.id) { mutableStateOf(device.battery.toString()) }
+    var nameError by rememberSaveable(device.id) { mutableStateOf<String?>(null) }
+    var batteryError by rememberSaveable(device.id) { mutableStateOf<String?>(null) }
+
+    val errorBlankName = stringResource(R.string.error_blank_name)
+    val errorInvalidBattery = stringResource(R.string.error_invalid_battery)
+
+    LabScreen(stringResource(R.string.edit_title)) {
+        OutlinedTextField(
+            value = name,
+            onValueChange = {
+                name = it
+                nameError = null
+            },
+            label = { Text(stringResource(R.string.name_label)) },
+            singleLine = true,
+            isError = nameError != null,
+            modifier = Modifier.fillMaxWidth().testTag("edit_name")
+        )
+        if (nameError != null) {
+            Text(
+                text = nameError!!,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+
+        OutlinedTextField(
+            value = battery,
+            onValueChange = {
+                battery = it
+                batteryError = null
+            },
+            label = { Text(stringResource(R.string.battery_input_label)) },
+            singleLine = true,
+            isError = batteryError != null,
+            modifier = Modifier.fillMaxWidth().testTag("edit_battery")
+        )
+        if (batteryError != null) {
+            Text(
+                text = batteryError!!,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+
+        Button(
+            onClick = {
+                val trimmedName = name.trim()
+                var hasError = false
+
+                if (trimmedName.isEmpty()) {
+                    nameError = errorBlankName
+                    hasError = true
+                }
+
+                val batteryInt = battery.trim().toIntOrNull()
+                if (batteryInt == null || batteryInt !in 0..100) {
+                    batteryError = errorInvalidBattery
+                    hasError = true
+                }
+
+                if (!hasError) {
+                    onSave(trimmedName, batteryInt!!)
+                }
+            },
+            modifier = Modifier.testTag("save")
+        ) {
+            Text(stringResource(R.string.save_label))
+        }
+
+        OutlinedButton(onClick = onBack) {
+            Text(stringResource(R.string.back_label))
         }
     }
 }

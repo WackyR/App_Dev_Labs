@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">DeviceManager</string>
+    <string name="device_name_value">Device: %1$s</string>
+    <string name="battery_value">Battery: %1$d%%</string>
+    <string name="device_name_label">Device Name</string>
+    <string name="battery_label">Battery Percentage (0-100)</string>
+    <string name="btn_edit_device">Edit Device</string>
+    <string name="btn_open_documentation">Open Documentation</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="error_device_name_required">Device name is required</string>
+    <string name="error_battery_invalid">Enter a whole number from 0 to 100</string>
+    <string name="error_battery_range">Battery must be from 0 to 100</string>
+    <string name="toast_no_browser">No application can open this link</string>
+</resources>
