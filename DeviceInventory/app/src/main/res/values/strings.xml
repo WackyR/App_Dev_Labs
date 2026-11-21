@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">DeviceInventory</string>
+    <string name="inventory_title">Device Inventory</string>
+    <string name="add_device">Add device</string>
+    <string name="edit_device">Edit device</string>
+    <string name="delete_device">Delete device</string>
+    <string name="loading">Loading inventory</string>
+    <string name="read_error">Unable to read inventory.</string>
+    <string name="retry">Retry</string>
+    <string name="empty_inventory">No devices yet. Add a device.</string>
+    <string name="device_row">%1$s — Battery %2$d%%</string>
+    <string name="edit_named">Edit %1$s</string>
+    <string name="delete_named">Delete %1$s</string>
+    <string name="device_name">Device name</string>
+    <string name="battery">Battery percentage</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="delete_question">Delete %1$s? This cannot be undone.</string>
+    <string name="invalid_input">Enter a name of 1–40 characters and a whole battery value from 0 to 100.</string>
+    <string name="write_failed">Changes were not saved. Please retry.</string>
+    <string name="missing_row">Record no longer exists. Cancel and reopen the list.</string>
+    <string name="saving">Saving changes</string>
+</resources>
