@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">lab09-post-reader</string>
+    <string name="reader_title">Post Reader</string>
+    <string name="loading_posts">Loading posts</string>
+    <string name="refresh">Refresh</string>
+    <string name="retry">Retry</string>
+    <string name="no_posts">No posts available</string>
+    <string name="post_author">Author %1$d</string>
+    <string name="network_error">Request failed. Check your connection and retry.</string>
+    <string name="http_error">The service returned HTTP %1$d. Please retry later.</string>
+    <string name="data_error">The service returned an unreadable response.</string>
+</resources>
