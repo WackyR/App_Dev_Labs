@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">reportmaker</string>
+    <string name="report_title">Report Maker</string>
+    <string name="report_help">Create a private CSV of 20 practice readings.</string>
+    <string name="create_report">Create report</string>
+    <string name="cancel_report">Cancel active report</string>
+    <string name="no_reports">No report jobs to display.</string>
+    <string name="report_label">Report %1$s</string>
+    <string name="waiting">Waiting to run or retry</string>
+    <string name="running">Creating report: %1$d%%</string>
+    <string name="complete">Report ready with %1$d records</string>
+    <string name="cancelled">Report cancelled</string>
+    <string name="blocked">Waiting for earlier work</string>
+    <string name="input_error">Invalid record count. Correct the request.</string>
+    <string name="storage_error">Could not save report. Check available storage.</string>
+    <string name="unknown_error">Report failed. Create a new report to try again.</string>
+    <string name="saved_file">Private file: %1$s</string>
+</resources>
